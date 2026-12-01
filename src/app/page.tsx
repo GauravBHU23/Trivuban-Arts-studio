@@ -249,10 +249,13 @@ export default function Home() {
             <Image src={heroProject.image} alt={`Handcrafted artwork: ${heroProject.title}`} fill loading="eager" sizes="(max-width: 960px) 90vw, 54vw" className="hero-image" />
             <div className="image-index">TAS — {heroProject.number} <span>STUDIO SERIES</span></div>
           </div>
-          <div className="hero-caption"><span>THE ART OF MAKING</span><span>01 — 11</span></div>
+          <div className="hero-caption">
+            <a className="scroll-cue" href="#work"><span>SCROLL TO EXPLORE</span><i /></a>
+            <span>THE ART OF MAKING</span>
+            <span>01 — 11</span>
+          </div>
           <div className="hero-seal" aria-hidden="true"><span>OBJECTS WITH MEANING · MADE BY HAND · </span><b>✳</b></div>
         </div>
-        <a className="scroll-cue" href="#work"><span>SCROLL TO EXPLORE</span><i /></a>
       </section>
 
       <section className="intro-strip" aria-label="Studio introduction">
