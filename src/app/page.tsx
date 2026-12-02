@@ -5,27 +5,28 @@ import { useEffect, useRef, useState } from "react";
 import type { FormEvent, MouseEvent as ReactMouseEvent } from "react";
 
 const projects = [
-  { title: "Shiva, in reclaimed metal", type: "Metal sculpture", category: "Sculpture", image: "/images/shiva-sculpture.jpeg", number: "01" },
-  { title: "A study in stillness", type: "Large-scale installation", category: "Installation", image: "/images/sage-sculpture.jpeg", number: "02" },
-  { title: "The language of earth", type: "Hand-modelled terracotta", category: "Terracotta", image: "/images/terracotta-relief.jpeg", number: "03" },
-  { title: "Guardians of the threshold", type: "Metal sculpture", category: "Sculpture", image: "/images/shiva-trident.jpeg", number: "04" },
-  { title: "Made slowly, by hand", type: "Inside the studio", category: "In the studio", image: "/images/workshop-interior.jpeg", number: "05" },
-  { title: "A portrait in metal", type: "Sculptural portrait", category: "Sculpture", image: "/images/metal-portrait.jpeg", number: "06" },
-  { title: "A sacred presence", type: "Figurative sculpture", category: "Sculpture", image: "/images/sacred-sculpture.jpeg", number: "07" },
-  { title: "Shaped by hand", type: "Studio study", category: "In the studio", image: "/images/work-in-progress.jpeg", number: "08" },
-  { title: "Details in the making", type: "Sculpture detail", category: "Sculpture", image: "/images/sculpture-detail.jpeg", number: "09" },
-  { title: "Light in the workshop", type: "Studio life", category: "In the studio", image: "/images/studio-work.jpeg", number: "10" },
-  { title: "The material takes shape", type: "Metal sculpture", category: "Sculpture", image: "/images/metal-sculpture.jpeg", number: "11" },
+  { title: "Shiva, in reclaimed metal", type: "Metal sculpture", category: "Sculpture", image: "/images/gallery-07.jpeg", number: "01" },
+  { title: "A study in stillness", type: "Figurative sculpture", category: "Sculpture", image: "/images/gallery-08.jpeg", number: "02" },
+  { title: "The language of earth", type: "Hand-modelled terracotta", category: "Terracotta", image: "/images/gallery-12.jpeg", number: "03" },
+  { title: "Guardians of the threshold", type: "Metal sculpture", category: "Sculpture", image: "/images/gallery-04.jpeg", number: "04" },
+  { title: "Made slowly, by hand", type: "Inside the studio", category: "In the studio", image: "/images/gallery-01.jpeg", number: "05" },
+  { title: "A portrait in metal", type: "Sculptural portrait", category: "Sculpture", image: "/images/gallery-06.jpeg", number: "06" },
+  { title: "A sacred presence", type: "Figurative sculpture", category: "Sculpture", image: "/images/gallery-09.jpeg", number: "07" },
+  { title: "Shaped by hand", type: "Studio study", category: "In the studio", image: "/images/gallery-14.jpeg", number: "08" },
+  { title: "Details in the making", type: "Terracotta relief", category: "Terracotta", image: "/images/gallery-17.jpeg", number: "09" },
+  { title: "Light in the workshop", type: "Studio life", category: "In the studio", image: "/images/gallery-10.jpeg", number: "10" },
+  { title: "The material takes shape", type: "Metal sculpture", category: "Sculpture", image: "/images/gallery-11.jpeg", number: "11" },
+  { title: "A wall of stories", type: "Terracotta installation", category: "Installation", image: "/images/gallery-03.jpeg", number: "12" },
+  { title: "The making of a landmark", type: "Large-scale sculpture", category: "Installation", image: "/images/gallery-05.jpeg", number: "13" },
+  { title: "Relief in its setting", type: "Wall installation", category: "Installation", image: "/images/gallery-13.jpeg", number: "14" },
+  { title: "A closer look at terracotta", type: "Sculpture detail", category: "Terracotta", image: "/images/gallery-15.jpeg", number: "15" },
+  { title: "Hands shaping earth", type: "Work in progress", category: "In the studio", image: "/images/gallery-16.jpeg", number: "16" },
+  { title: "An intricate metal detail", type: "Sculpture detail", category: "Sculpture", image: "/images/gallery-02.jpeg", number: "17" },
 ];
 
 const studioPhotos = projects.filter((project) => project.category === "In the studio");
 
-const filmPosters = [
-  "/images/shiva-trident.jpeg", "/images/shiva-sculpture.jpeg", "/images/sage-sculpture.jpeg",
-  "/images/terracotta-relief.jpeg", "/images/workshop-interior.jpeg", "/images/sculpture-detail.jpeg",
-  "/images/metal-sculpture.jpeg", "/images/work-in-progress.jpeg", "/images/sacred-sculpture.jpeg",
-  "/images/studio-work.jpeg", "/images/metal-portrait.jpeg",
-];
+const filmPosters = projects.map((project) => project.image);
 const filmTitles: Record<number, string> = {
   1: "The making of a sculpture",
   3: "A closer look at the craft",
@@ -252,7 +253,7 @@ export default function Home() {
           <div className="hero-caption">
             <a className="scroll-cue" href="#work"><span>SCROLL TO EXPLORE</span><i /></a>
             <span>THE ART OF MAKING</span>
-            <span>01 — 11</span>
+            <span>01 — 17</span>
           </div>
           <div className="hero-seal" aria-hidden="true"><span>OBJECTS WITH MEANING · MADE BY HAND · </span><b>✳</b></div>
         </div>

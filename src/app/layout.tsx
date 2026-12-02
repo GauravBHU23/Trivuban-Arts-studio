@@ -12,14 +12,14 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Tribhuwan Art Studios",
     description: "Handcrafted sculpture and art installations from Uttar Pradesh, India.",
-    images: ["/images/shiva-sculpture.jpeg"],
+    images: ["/images/gallery-07.jpeg"],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "Tribhuwan Art Studios",
     description: "Handcrafted sculpture and art installations from Uttar Pradesh, India.",
-    images: ["/images/shiva-sculpture.jpeg"],
+    images: ["/images/gallery-07.jpeg"],
   },
 };
 
