@@ -5,23 +5,53 @@ import { useEffect, useRef, useState } from "react";
 import type { FormEvent, MouseEvent as ReactMouseEvent } from "react";
 
 const projects = [
-  { title: "Shiva, in reclaimed metal", type: "Metal sculpture", category: "Sculpture", image: "/images/gallery-07.jpeg", number: "01" },
-  { title: "A study in stillness", type: "Figurative sculpture", category: "Sculpture", image: "/images/gallery-08.jpeg", number: "02" },
-  { title: "The language of earth", type: "Hand-modelled terracotta", category: "Terracotta", image: "/images/gallery-12.jpeg", number: "03" },
-  { title: "Guardians of the threshold", type: "Metal sculpture", category: "Sculpture", image: "/images/gallery-04.jpeg", number: "04" },
-  { title: "Made slowly, by hand", type: "Inside the studio", category: "In the studio", image: "/images/gallery-01.jpeg", number: "05" },
-  { title: "A portrait in metal", type: "Sculptural portrait", category: "Sculpture", image: "/images/gallery-06.jpeg", number: "06" },
-  { title: "A sacred presence", type: "Figurative sculpture", category: "Sculpture", image: "/images/gallery-09.jpeg", number: "07" },
-  { title: "Shaped by hand", type: "Studio study", category: "In the studio", image: "/images/gallery-14.jpeg", number: "08" },
-  { title: "Details in the making", type: "Terracotta relief", category: "Terracotta", image: "/images/gallery-17.jpeg", number: "09" },
-  { title: "Light in the workshop", type: "Studio life", category: "In the studio", image: "/images/gallery-10.jpeg", number: "10" },
-  { title: "The material takes shape", type: "Metal sculpture", category: "Sculpture", image: "/images/gallery-11.jpeg", number: "11" },
-  { title: "A wall of stories", type: "Terracotta installation", category: "Installation", image: "/images/gallery-03.jpeg", number: "12" },
-  { title: "The making of a landmark", type: "Large-scale sculpture", category: "Installation", image: "/images/gallery-05.jpeg", number: "13" },
-  { title: "Relief in its setting", type: "Wall installation", category: "Installation", image: "/images/gallery-13.jpeg", number: "14" },
-  { title: "A closer look at terracotta", type: "Sculpture detail", category: "Terracotta", image: "/images/gallery-15.jpeg", number: "15" },
-  { title: "Hands shaping earth", type: "Work in progress", category: "In the studio", image: "/images/gallery-16.jpeg", number: "16" },
-  { title: "An intricate metal detail", type: "Sculpture detail", category: "Sculpture", image: "/images/gallery-02.jpeg", number: "17" },
+  { title: "The golden guardian", type: "Egyptian-inspired sculpture", category: "Sculpture", image: "/images/supplied-01.jpeg", number: "01" },
+  { title: "The sculpted queen", type: "Egyptian-inspired portrait", category: "Sculpture", image: "/images/supplied-04.jpeg", number: "02" },
+  { title: "Carving the story", type: "Terracotta relief in progress", category: "In the studio", image: "/images/supplied-03.jpeg", number: "03" },
+  { title: "A relief taking shape", type: "Large-scale wall relief", category: "In the studio", image: "/images/supplied-02.jpeg", number: "04" },
+  { title: "Queen of the Nile", type: "Sculptural portrait", category: "Sculpture", image: "/images/supplied-05.jpeg", number: "05" },
+  { title: "A pharaoh in relief", type: "Egyptian-inspired wall relief", category: "Terracotta", image: "/images/supplied-06.jpeg", number: "06" },
+  { title: "Hieroglyphs in clay", type: "Terracotta relief", category: "Terracotta", image: "/images/supplied-07.jpeg", number: "07" },
+  { title: "A portrait in its setting", type: "Sculptural installation", category: "Installation", image: "/images/supplied-08.jpeg", number: "08" },
+  { title: "An ornamental frame", type: "Glass frame prototype", category: "Sculpture", image: "/images/supplied-09.jpeg", number: "09" },
+  { title: "Art in a gathering place", type: "Site-specific artwork", category: "Installation", image: "/images/supplied-10.jpeg", number: "10" },
+  { title: "The tree of life", type: "Terracotta wall relief", category: "Terracotta", image: "/images/supplied-11.jpeg", number: "11" },
+  { title: "A carved clay panel", type: "Relief in progress", category: "In the studio", image: "/images/supplied-12.jpeg", number: "12" },
+  { title: "Guardians at the entrance", type: "Figurative sculpture", category: "Sculpture", image: "/images/supplied-13.jpeg", number: "13" },
+  { title: "A portrait shaped in clay", type: "Terracotta portrait relief", category: "Terracotta", image: "/images/supplied-14.jpeg", number: "14" },
+  { title: "Stories carved in black", type: "Figurative relief", category: "Terracotta", image: "/images/supplied-15.jpeg", number: "15" },
+  { title: "A room shaped by art", type: "Interior art installation", category: "Installation", image: "/images/supplied-16.jpeg", number: "16" },
+  { title: "A monumental wall piece", type: "Large-scale installation", category: "Installation", image: "/images/supplied-17.jpeg", number: "17" },
+  { title: "A mural in the making", type: "Studio collaboration", category: "In the studio", image: "/images/supplied-18.jpeg", number: "18" },
+  { title: "An artwork in its space", type: "Site-specific artwork", category: "Installation", image: "/images/supplied-19.jpeg", number: "19" },
+  { title: "A studio portrait wall", type: "Portrait installation", category: "Installation", image: "/images/supplied-20.jpeg", number: "20" },
+  { title: "A wall of portraits", type: "Portrait installation", category: "Installation", image: "/images/supplied-21.jpeg", number: "21" },
+  { title: "A portrait in the workshop", type: "Sculpture in progress", category: "In the studio", image: "/images/supplied-22.jpeg", number: "22" },
+  { title: "Portraits along the wall", type: "Portrait installation", category: "Installation", image: "/images/supplied-23.jpeg", number: "23" },
+  { title: "The sculpted queen", type: "Egyptian-inspired portrait", category: "Sculpture", image: "/images/supplied-24.jpeg", number: "24" },
+  { title: "A face from the past", type: "Terracotta portrait", category: "Terracotta", image: "/images/supplied-25.jpeg", number: "25" },
+  { title: "The Egyptian queen", type: "Sculptural wall portrait", category: "Sculpture", image: "/images/supplied-26.jpeg", number: "26" },
+  { title: "A gathering of figures", type: "Figurative wall relief", category: "Terracotta", image: "/images/supplied-27.jpeg", number: "27" },
+  { title: "Making a large relief", type: "Collaborative studio work", category: "In the studio", image: "/images/supplied-28.jpeg", number: "28" },
+  { title: "A golden maker's mark", type: "Decorative wall emblem", category: "Sculpture", image: "/images/supplied-29.jpeg", number: "29" },
+  { title: "A studio artwork", type: "Artwork from the studio", category: "Sculpture", image: "/images/supplied-30.jpeg", number: "30" },
+  { title: "Shiva, in reclaimed metal", type: "Metal sculpture", category: "Sculpture", image: "/images/gallery-07.jpeg", number: "31" },
+  { title: "A study in stillness", type: "Figurative sculpture", category: "Sculpture", image: "/images/gallery-08.jpeg", number: "32" },
+  { title: "The language of earth", type: "Hand-modelled terracotta", category: "Terracotta", image: "/images/gallery-12.jpeg", number: "33" },
+  { title: "Guardians of the threshold", type: "Metal sculpture", category: "Sculpture", image: "/images/gallery-04.jpeg", number: "34" },
+  { title: "Made slowly, by hand", type: "Inside the studio", category: "In the studio", image: "/images/gallery-01.jpeg", number: "35" },
+  { title: "A portrait in metal", type: "Sculptural portrait", category: "Sculpture", image: "/images/gallery-06.jpeg", number: "36" },
+  { title: "A sacred presence", type: "Figurative sculpture", category: "Sculpture", image: "/images/gallery-09.jpeg", number: "37" },
+  { title: "Shaped by hand", type: "Studio study", category: "In the studio", image: "/images/gallery-14.jpeg", number: "38" },
+  { title: "Details in the making", type: "Terracotta relief", category: "Terracotta", image: "/images/gallery-17.jpeg", number: "39" },
+  { title: "Light in the workshop", type: "Studio life", category: "In the studio", image: "/images/gallery-10.jpeg", number: "40" },
+  { title: "The material takes shape", type: "Metal sculpture", category: "Sculpture", image: "/images/gallery-11.jpeg", number: "41" },
+  { title: "A wall of stories", type: "Terracotta installation", category: "Installation", image: "/images/gallery-03.jpeg", number: "42" },
+  { title: "The making of a landmark", type: "Large-scale sculpture", category: "Installation", image: "/images/gallery-05.jpeg", number: "43" },
+  { title: "Relief in its setting", type: "Wall installation", category: "Installation", image: "/images/gallery-13.jpeg", number: "44" },
+  { title: "A closer look at terracotta", type: "Sculpture detail", category: "Terracotta", image: "/images/gallery-15.jpeg", number: "45" },
+  { title: "Hands shaping earth", type: "Work in progress", category: "In the studio", image: "/images/gallery-16.jpeg", number: "46" },
+  { title: "An intricate metal detail", type: "Sculpture detail", category: "Sculpture", image: "/images/gallery-02.jpeg", number: "47" },
 ];
 
 const studioPhotos = projects.filter((project) => project.category === "In the studio");
@@ -46,7 +76,7 @@ function Arrow({ diagonal = false }: { diagonal?: boolean }) {
 }
 
 function Mark() {
-  return <span className="brand-mark" aria-hidden="true"><span /><span /><span /></span>;
+  return <Image src="/images/studio-logo.webp" alt="" aria-hidden="true" width={52} height={52} className="brand-mark" />;
 }
 
 function playFilmOnHover(event: ReactMouseEvent<HTMLVideoElement>) {
@@ -226,6 +256,7 @@ export default function Home() {
         <nav id="site-navigation" className={menuOpen ? "main-nav is-open" : "main-nav"} aria-label="Main navigation">
           <a href="#craft" onClick={closeMenu}>What we make</a>
           <a href="#work" onClick={closeMenu}>Selected work</a>
+          <a href="#about" onClick={closeMenu}>About</a>
           <a href="#studio" onClick={closeMenu}>Our studio</a>
           <a href="#process" onClick={closeMenu}>Our process</a>
           <a href="#films" onClick={closeMenu}>In motion</a>
@@ -253,7 +284,7 @@ export default function Home() {
           <div className="hero-caption">
             <a className="scroll-cue" href="#work"><span>SCROLL TO EXPLORE</span><i /></a>
             <span>THE ART OF MAKING</span>
-            <span>01 — 17</span>
+            <span>01 — 47</span>
           </div>
           <div className="hero-seal" aria-hidden="true"><span>OBJECTS WITH MEANING · MADE BY HAND · </span><b>✳</b></div>
         </div>
@@ -290,6 +321,34 @@ export default function Home() {
           </article>)}
         </div>
         <div className="work-bottom"><span>THE COLLECTION KEEPS GROWING</span><a href="#contact">Have a project in mind? <Arrow diagonal /></a></div>
+      </section>
+
+      <section className="about-section section-pad" id="about">
+        <div className="section-topline"><span className="eyebrow"><span className="eyebrow-line" /> THE ARTIST</span><span className="section-count">A LIFE SHAPED BY ART <span>↘</span></span></div>
+        <div className="about-layout">
+          <div className="about-copy">
+            <h2>Art, life &amp;<br /><em>the characters between.</em></h2>
+            <p className="about-lead">Born and raised in Varanasi, Tribhuvan Nath comes from a family rooted in Varanasi, Uttar Pradesh. He is a graduate of the National School of Drama (NSD) and holds a Master&apos;s degree in Fine Arts from Banaras Hindu University (BHU).</p>
+            <p>His travels to Amsterdam in the Netherlands, Rome and other parts of Italy, and France took him through art galleries, museums and exhibitions. These experiences deepened his understanding of the ideas and forms found across both performing and visual arts.</p>
+            <p>After completing his studies, he moved to Mumbai and began working in media. A trained actor with a passion for complex characters, he approaches each role through close study, research and preparation, seeking to build a genuine connection between character and audience.</p>
+            <p>He hopes to share his experience and knowledge with the next generation, helping young artists meet the challenges of a changing world.</p>
+            <a className="about-link" href="#work">Explore selected work <Arrow diagonal /></a>
+          </div>
+          <aside className="about-aside" aria-label="Artist profile">
+            <figure className="about-portrait">
+              <div className="about-portrait-frame">
+                <Image src="/images/artist-portrait.jpeg" alt="Portrait of Tribhuvan Nath" fill sizes="(max-width: 700px) 90vw, 36vw" className="about-portrait-image" />
+              </div>
+              <figcaption>TRIBHUVAN NATH · ACTOR &amp; ARTIST</figcaption>
+            </figure>
+            <div className="about-profile">
+              <div className="about-profile-heading"><span>AN ARTIST IN PRACTICE</span><p>Curiosity across forms. Connection through character.</p></div>
+              <div className="about-fact"><span>EDUCATION</span><p>National School of Drama<br />Master&apos;s in Fine Arts, BHU</p></div>
+              <div className="about-fact"><span>ARTISTIC INTERESTS</span><p>Performing arts · Visual arts<br />Theatre · Film · Character study</p></div>
+              <div className="about-fact"><span>APPROACH</span><p>Research-led, thoughtful preparation for every character.</p></div>
+            </div>
+          </aside>
+        </div>
       </section>
 
       <section className="process-section section-pad" id="process">
