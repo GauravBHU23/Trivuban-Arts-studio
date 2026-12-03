@@ -52,6 +52,19 @@ const projects = [
   { title: "A closer look at terracotta", type: "Sculpture detail", category: "Terracotta", image: "/images/gallery-15.jpeg", number: "45" },
   { title: "Hands shaping earth", type: "Work in progress", category: "In the studio", image: "/images/gallery-16.jpeg", number: "46" },
   { title: "An intricate metal detail", type: "Sculpture detail", category: "Sculpture", image: "/images/gallery-02.jpeg", number: "47" },
+  { title: "Layers of colour and reflection", type: "Mixed-media artwork", category: "Installation", image: "/images/supplied-31.jpeg", number: "48" },
+  { title: "A face emerging from darkness", type: "Abstract painting", category: "Painting & drawing", image: "/images/supplied-32.jpeg", number: "49" },
+  { title: "Tools marked by colour", type: "Artist tools", category: "In the studio", image: "/images/supplied-33.jpeg", number: "50" },
+  { title: "Fragments of time", type: "Ink and drypoint drawing", category: "Painting & drawing", image: "/images/supplied-34.jpeg", number: "51" },
+  { title: "Nature in a restless line", type: "Charcoal drawing", category: "Painting & drawing", image: "/images/supplied-35.jpeg", number: "52" },
+  { title: "Figures in a shared world", type: "Figurative painting", category: "Painting & drawing", image: "/images/supplied-36.jpeg", number: "53" },
+  { title: "Nature-II", type: "Drypoint print", category: "Painting & drawing", image: "/images/supplied-37.jpeg", number: "54" },
+  { title: "A rider beneath the clock", type: "Figurative painting", category: "Painting & drawing", image: "/images/supplied-38.jpeg", number: "55" },
+  { title: "A study in gaze", type: "Mixed-media drawing", category: "Painting & drawing", image: "/images/supplied-39.jpeg", number: "56" },
+  { title: "The memory machine", type: "Assemblage sculpture", category: "Sculpture", image: "/images/supplied-40.jpeg", number: "57" },
+  { title: "A sacred motif in relief", type: "Sculptural wall artwork", category: "Installation", image: "/images/supplied-41.jpeg", number: "58" },
+  { title: "The owl and the crowd", type: "Figurative painting", category: "Painting & drawing", image: "/images/supplied-42.jpeg", number: "59" },
+  { title: "Colour in reflection", type: "Mixed-media artwork", category: "Installation", image: "/images/supplied-43.jpeg", number: "60" },
 ];
 
 const studioPhotos = projects.filter((project) => project.category === "In the studio");
@@ -101,7 +114,7 @@ export default function Home() {
   const imageTrigger = useRef<HTMLButtonElement | null>(null);
   const lightboxClose = useRef<HTMLButtonElement | null>(null);
   const lightboxPanel = useRef<HTMLDivElement | null>(null);
-  const filters = ["All work", "Sculpture", "Installation", "Terracotta", "In the studio"];
+  const filters = ["All work", "Sculpture", "Installation", "Terracotta", "Painting & drawing", "In the studio"];
   const visibleProjects = filter === "All work" ? projects : projects.filter((project) => project.category === filter);
   const projectOffset = photoStep % visibleProjects.length;
   const cyclingProjects = [
@@ -284,7 +297,7 @@ export default function Home() {
           <div className="hero-caption">
             <a className="scroll-cue" href="#work"><span>SCROLL TO EXPLORE</span><i /></a>
             <span>THE ART OF MAKING</span>
-            <span>01 — 47</span>
+            <span>01 — {String(projects.length).padStart(2, "0")}</span>
           </div>
           <div className="hero-seal" aria-hidden="true"><span>OBJECTS WITH MEANING · MADE BY HAND · </span><b>✳</b></div>
         </div>
